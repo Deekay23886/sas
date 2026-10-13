@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light">
+<title>SAS | Students Accounting Society, University of Zimbabwe</title>
+<style>
+  :root { --blue: #0b3d91; --mid: #1e6bff; --light: #eaf1ff; --text: #1b2a41; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; color-scheme: light; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  a, button { touch-action: manipulation; }
+  button { font-family: inherit; line-height: inherit; }
+  body { font-family: Arial, "Helvetica Neue", Helvetica, "Liberation Sans", Roboto, sans-serif; color: var(--text); background: #fff; line-height: 1.6; }
+  img { background: #c7d7f2; max-width: 100%; }                      /* light blue shows if a picture is missing */
+  .wrap { max-width: 920px; margin: 0 auto; padding: 28px 16px; }
+  h2 { color: var(--blue); margin-bottom: 16px; }
+  h2::after { content: ""; display: block; width: 60px; height: 4px; background: var(--mid); border-radius: 2px; margin-top: 4px; }
+  a { color: var(--blue); }
+
+  /* Header + 3-strip menu */
+  header { background: var(--blue); position: -webkit-sticky; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  .bar { display: flex; align-items: center; max-width: 920px; margin: 0 auto; padding: 8px 16px; padding-left: calc(16px + env(safe-area-inset-left, 0px)); padding-right: calc(16px + env(safe-area-inset-right, 0px)); }
+  .bar > * + * { margin-left: 10px; }
+  .bar img { height: 50px; width: auto; max-width: 28vw; object-fit: contain; background: #fff; border-radius: 6px; padding: 3px; }
+  .title { color: #fff; font-weight: bold; flex: 1; min-width: 0; text-align: center; }
+  #burger { background: none; border: 0; cursor: pointer; padding: 6px; }
+  #burger span { display: block; width: 28px; height: 3px; background: #fff; margin: 5px 0; }
+  #menu { display: none; position: absolute; right: 0; top: 100%; width: 250px; max-width: 90vw; background: #fff; border: 2px solid var(--blue); list-style: none; }
+  #menu.open { display: block; }
+  #menu a { display: block; padding: 12px 16px; text-decoration: none; border-bottom: 1px solid var(--light); font-weight: bold; }
+  #menu a:active { background: var(--blue); color: #fff; }
+  @media (hover: hover) { #menu a:hover { background: var(--blue); color: #fff; } }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Hero */
+  .hero { background: linear-gradient(135deg, var(--blue), var(--mid)); color: #fff; text-align: center; padding: 60px 16px 70px; border-radius: 0 0 50% 50% / 0 0 40px 40px; }
+  .hero h1 { font-size: 2.3rem; }
+  .hero p { margin: 8px 0 20px; font-size: 1.1rem; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; padding: 10px 24px; border: 2px solid var(--blue); border-radius: 30px; font-size: 1rem; font-weight: bold; text-decoration: none; cursor: pointer; margin: 4px; }
+  button.btn { -webkit-appearance: none; appearance: none; line-height: 1.6; }
+  .btn.white { background: #fff; color: var(--blue); border-color: #fff; }
+  .btn.line { background: transparent; color: #fff; border-color: #fff; }
+
+  /* Home slider */
+  .slider { position: relative; overflow: hidden; border-radius: 12px; box-shadow: 0 4px 14px rgba(11,61,145,.25); }
+  .track { display: flex; transition: transform .5s ease; }
+  .slide { flex: 0 0 100%; min-width: 100%; position: relative; }
+  .slide img { width: 100%; height: 300px; object-fit: cover; display: block; }
+  .caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 30px 16px 14px; color: #fff; background: linear-gradient(transparent, rgba(11,61,145,.92)); }
+  .nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.85); color: var(--blue); border: 0; width: 38px; height: 38px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+  .prev { left: 10px; } .next { right: 10px; }
+  .dots { text-align: center; margin-top: 10px; }
+  .dots span { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #b9ccf0; margin: 0 4px; cursor: pointer; }
+  .dots span.on { background: var(--blue); }
+
+  /* Gallery: scrollable list */
+  .scrolllist { max-height: 75vh; max-height: 75dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; border: 2px solid var(--light); border-radius: 12px; padding: 10px; }
+  .item { margin-bottom: 16px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(11,61,145,.18); }
+  .item img { width: 100%; height: 240px; object-fit: cover; display: block; }
+  .item p { padding: 8px 14px; font-weight: bold; color: var(--blue); }
+
+  /* News */
+  .news { background: #fff; border-radius: 12px; box-shadow: 0 4px 14px rgba(11,61,145,.18); overflow: hidden; margin-bottom: 20px; }
+  .news img { width: 100%; max-height: 280px; object-fit: cover; display: block; }
+  .news div { padding: 14px 18px; }
+  .news h3 { color: var(--blue); }
+  .news small { color: var(--mid); font-weight: bold; }
+
+  /* Gaps shown where a picture has not been added yet */
+  .ph { height: 240px; background: linear-gradient(135deg, #c7d7f2, #eaf1ff); color: var(--blue); display: flex; align-items: center; justify-content: center; text-align: center; font-weight: bold; padding: 10px; }
+  .slide .ph { height: 300px; }
+  .logo-ph { height: 50px; width: 50px; background: #fff; color: var(--blue); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: .7rem; font-weight: bold; text-align: center; }
+
+  .info { background: var(--light); border-radius: 12px; padding: 14px 18px; }
+  .socials a { display: inline-block; background: var(--blue); color: #fff; padding: 8px 18px; border-radius: 30px; text-decoration: none; margin: 10px 6px 0 0; font-weight: bold; }
+
+  .event { border-left: 5px solid var(--mid); background: var(--light); padding: 8px 12px; margin-bottom: 10px; border-radius: 0 8px 8px 0; }
+  .past { border-left-color: #8a96ad; }
+  #cal { width: 100%; border-collapse: collapse; text-align: center; }
+  #cal th, #cal td { border: 1px solid #cdd9ee; padding: 8px; }
+  #cal th { background: var(--blue); color: #fff; }
+  #cal .ev { background: var(--mid); color: #fff; font-weight: bold; }
+  .calnav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .calnav button { background: var(--blue); color: #fff; border: 0; padding: 4px 14px; border-radius: 4px; cursor: pointer; }
+
+  .org { text-align: center; }
+  .org .row { display: flex; justify-content: center; flex-wrap: wrap; margin-top: 18px; position: relative; }
+  .org .row::before { content: ""; position: absolute; top: -24px; left: 50%; height: 30px; border-left: 2px solid var(--blue); }
+  .org .row:first-of-type { margin-top: 0; }
+  .org .row:first-of-type::before { display: none; }
+  .box { background: var(--blue); color: #fff; padding: 10px 12px; margin: 6px; border-radius: 8px; flex: 0 1 150px; }
+  .box strong { display: block; }
+  .box small { display: block; opacity: .85; }
+  .mpic, .mph { display: block; width: 84px; height: 84px; margin: 0 auto 8px; border-radius: 50%; border: 3px solid #fff; object-fit: cover; }
+  .mph { background: #c7d7f2; color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: bold; }
+
+  form { display: grid; grid-gap: 10px; gap: 10px; max-width: 420px; }
+  input, select { padding: 10px; border: 1px solid #9fb4dc; border-radius: 8px; font-size: 1rem; font-family: inherit; max-width: 100%; }
+  input { -webkit-appearance: none; appearance: none; }
+  footer { background: var(--blue); color: #fff; text-align: center; padding: 14px; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+</style>
+<noscript><style>.track { display: block; } .slide { margin-bottom: 10px; } .nav, .dots { display: none; }</style></noscript>
+</head>
+<body>
+<noscript><p style="padding:16px">Please turn on JavaScript to see this website.</p></noscript>
+
+<header>
+  <div class="bar">
+    <!-- LOGOS: put the files in an "images" folder next to this file, then change the names below -->
+    <img src="IMG_20261011_224744.jpg" alt="SAS logo" onerror="this.outerHTML='<div class=logo-ph>SAS LOGO</div>'">
+    <div class="title">Students Accounting Society</div>
+    <img src="IMG_20261011_224722.jpg" alt="University of Zimbabwe logo" onerror="this.outerHTML='<div class=logo-ph>UZ LOGO</div>'">
+    <button id="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><span></span><span></span><span></span></button>
+  </div>
+  <ul id="menu">
+    <li><a href="#" onclick="go('home')">Home</a></li>
+    <li><a href="#" onclick="go('about')">About the Society</a></li>
+    <li><a href="#" onclick="go('join')">Join the Club</a></li>
+    <li><a href="#" onclick="go('news')">News</a></li>
+    <li><a href="#" onclick="go('events')">Events</a></li>
+    <li><a href="#" onclick="go('calendar')">Events Calendar</a></li>
+    <li><a href="#" onclick="go('committee')">Committee Organogram</a></li>
+    <li><a href="#" onclick="go('gallery')">Picture Gallery</a></li>
+    <li><a href="#" onclick="go('home','contact')">Contact Us</a></li>
+  </ul>
+</header>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="hero">
+    <h1>Students Accounting Society</h1>
+    <p>University of Zimbabwe &bull; Learn. Network. Grow.</p>
+    <a class="btn white" href="#" onclick="go('join')">Join the Club</a>
+    <a class="btn line" href="#" onclick="go('events')">See Events</a>
+  </div>
+  <div class="wrap">
+    <h2>Who we are</h2>
+    <p>The Students Accounting Society (SAS) brings accounting students together to learn, network and grow through talks, workshops and social events. Edit this bio with your own mission.</p>
+    <br>
+    <h2>Previous events</h2>
+    <div class="slider">
+      <div class="track" id="track">
+        <!-- HOME SLIDES: one block per slide. To add a slide, copy a block and change the photo name, title and date. -->
+        <div class="slide"><img src="images/event1.jpg" alt="Beyond the Ledger Show" onerror="this.outerHTML='<div class=ph>Photo coming soon</div>'"><div class="caption"><strong>Beyond the Ledger Show</strong><br>2026-09-30</div></div>
+        <div class="slide"><img src="images/event2.jpg" alt="Past event title" onerror="this.outerHTML='<div class=ph>Photo coming soon</div>'"><div class="caption"><strong>Past event title</strong><br>2026-08-20</div></div>
+        <div class="slide"><img src="images/event3.jpg" alt="Past event title" onerror="this.outerHTML='<div class=ph>Photo coming soon</div>'"><div class="caption"><strong>Past event title</strong><br>2026-07-15</div></div>
+      </div>
+      <button class="nav prev" aria-label="Previous" onclick="slide(-1)">&#10094;</button>
+      <button class="nav next" aria-label="Next" onclick="slide(1)">&#10095;</button>
+    </div>
+    <div class="dots" id="dots"></div>
+    <p style="margin-top:14px"><a class="btn" href="#" onclick="go('gallery')">See more in the gallery</a></p>
+    <br>
+    <h2 id="contact">Contact Us</h2>
+    <div class="info">
+      <p>Email: <a href="mailto:sas@example.com">sas@example.com</a></p>
+      <p>Chief Organizer: Full name, +263 000 000 000</p>
+      <p>Treasurer: Full name, +263 000 000 000</p>
+      <p>Secretary: Full name, +263 000 000 000</p>
+      <div class="socials">
+        <a href="https://facebook.com/your-page">Facebook</a>
+        <a href="https://instagram.com/your-account">Instagram</a>
+        <a href="https://tiktok.com/@your-account">TikTok</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="about" class="page"><div class="wrap">
+  <h2>About the Society</h2>
+  <p>Write the full story of SAS here: when it started, what it does, and what members gain.</p>
+</div></div>
+
+<div id="join" class="page"><div class="wrap">
+  <h2>Join the Club</h2>
+  <!-- Sends the details to your email. Replace sas@example.com with the organization's real email. -->
+  <form action="https://formsubmit.co/sas@example.com" method="POST">
+    <input type="hidden" name="_subject" value="New SAS membership request">
+    <input type="hidden" name="_captcha" value="false">
+    <input name="Name" placeholder="Full name" required>
+    <input name="Email" type="email" placeholder="Email" required>
+    <input name="Phone" placeholder="Phone number">
+    <input name="Registration number" placeholder="Registration number">
+    <select name="Year of study"><option>Part 1</option><option>Part 2</option><option>Part 3</option><option>Part 4</option></select>
+    <button class="btn" type="submit">Join now</button>
+  </form>
+</div></div>
+
+<div id="news" class="page"><div class="wrap">
+  <h2>News</h2>
+  <div id="newslist"></div>
+</div></div>
+
+<div id="events" class="page"><div class="wrap">
+  <h2>Events</h2>
+  <h3>Upcoming</h3><div id="upcoming"></div>
+  <h3>Past</h3><div id="past"></div>
+</div></div>
+
+<div id="calendar" class="page"><div class="wrap">
+  <h2>Events Calendar</h2>
+  <div class="calnav"><button onclick="move(-1)">&lt;</button><strong id="month"></strong><button onclick="move(1)">&gt;</button></div>
+  <table id="cal"></table>
+</div></div>
+
+<div id="committee" class="page"><div class="wrap org">
+  <h2>Committee Organogram</h2>
+  <div id="orgchart">
+    <!-- ORGANOGRAM: each "row" is one level of the chart (top to bottom). Each "box" is one member.
+         Edit the dummy text: replace "Full name", the position, and the year of study.
+         Photo: save the picture in the images folder and change the file name (e.g. images/member1.jpg).
+         To add a member, copy a box block into a row. To add a level, copy a whole row block. -->
+    <div class="row">
+      <div class="box"><img class="mpic" src="images/member1.jpg" alt="Member 1 photo" onerror="this.outerHTML='<div class=mph>Photo</div>'"><strong>Full name</strong><small>Chief Organizer</small><small>Year of study: Part 3</small></div>
+    </div>
+    <div class="row">
+      <div class="box"><img class="mpic" src="images/member2.jpg" alt="Member 2 photo" onerror="this.outerHTML='<div class=mph>Photo</div>'"><strong>Full name</strong><small>Secretary</small><small>Year of study: Part 3</small></div>
+      <div class="box"><img class="mpic" src="images/member3.jpg" alt="Member 3 photo" onerror="this.outerHTML='<div class=mph>Photo</div>'"><strong>Full name</strong><small>Treasurer</small><small>Year of study: Part 3</small></div>
+      <div class="box"><img class="mpic" src="images/member4.jpg" alt="Member 4 photo" onerror="this.outerHTML='<div class=mph>Photo</div>'"><strong>Full name</strong><small>Publicity Officer</small><small>Year of study: Part 3</small></div>
+    </div>
+    <div class="row">
+      <div class="box"><img class="mpic" src="images/member5.jpg" alt="Member 5 photo" onerror="this.outerHTML='<div class=mph>Photo</div>'"><strong>Full name</strong><small>Events Officer</small><small>Year of study: Part 3</small></div>
+      <div class="box"><img class="mpic" src="images/member6.jpg" alt="Member 6 photo" onerror="this.outerHTML='<div class=mph>Photo</div>'"><strong>Full name</strong><small>IT Officer</small><small>Year of study: Part 3</small></div>
+      <div class="box"><img class="mpic" src="images/member7.jpg" alt="Member 7 photo" onerror="this.outerHTML='<div class=mph>Photo</div>'"><strong>Full name</strong><small>Academic Officer</small><small>Year of study: Part 3</small></div>
+      <div class="box"><img class="mpic" src="images/member8.jpg" alt="Member 8 photo" onerror="this.outerHTML='<div class=mph>Photo</div>'"><strong>Full name</strong><small>Welfare Officer</small><small>Year of study: Part 3</small></div>
+    </div>
+    <div class="row">
+      <div class="box"><img class="mpic" src="images/member9.jpg" alt="Member 9 photo" onerror="this.outerHTML='<div class=mph>Photo</div>'"><strong>Full name</strong><small>Committee Member</small><small>Year of study: Part 3</small></div>
+      <div class="box"><img class="mpic" src="images/member10.jpg" alt="Member 10 photo" onerror="this.outerHTML='<div class=mph>Photo</div>'"><strong>Full name</strong><small>Committee Member</small><small>Year of study: Part 3</small></div>
+      <div class="box"><img class="mpic" src="images/member11.jpg" alt="Member 11 photo" onerror="this.outerHTML='<div class=mph>Photo</div>'"><strong>Full name</strong><small>Committee Member</small><small>Year of study: Part 3</small></div>
+      <div class="box"><img class="mpic" src="images/member12.jpg" alt="Member 12 photo" onerror="this.outerHTML='<div class=mph>Photo</div>'"><strong>Full name</strong><small>Committee Member</small><small>Year of study: Part 3</small></div>
+      <div class="box"><img class="mpic" src="images/member13.jpg" alt="Member 13 photo" onerror="this.outerHTML='<div class=mph>Photo</div>'"><strong>Full name</strong><small>Committee Member</small><small>Year of study: Part 3</small></div>
+    </div>
+  </div>
+</div></div>
+
+<div id="gallery" class="page"><div class="wrap">
+  <h2>Picture Gallery</h2>
+  <div class="scrolllist" id="allpics">
+    <!-- GALLERY PHOTOS: one block per photo. To add a photo, copy a block and change the photo name and caption. -->
+    <div class="item"><img src="images/photo1.jpg" alt="Caption 1" onerror="this.outerHTML='<div class=ph>Photo coming soon</div>'"><p>Caption 1</p></div>
+    <div class="item"><img src="images/photo2.jpg" alt="Caption 2" onerror="this.outerHTML='<div class=ph>Photo coming soon</div>'"><p>Caption 2</p></div>
+    <div class="item"><img src="images/photo3.jpg" alt="Caption 3" onerror="this.outerHTML='<div class=ph>Photo coming soon</div>'"><p>Caption 3</p></div>
+    <div class="item"><img src="images/photo4.jpg" alt="Caption 4" onerror="this.outerHTML='<div class=ph>Photo coming soon</div>'"><p>Caption 4</p></div>
+    <div class="item"><img src="images/photo5.jpg" alt="Caption 5" onerror="this.outerHTML='<div class=ph>Photo coming soon</div>'"><p>Caption 5</p></div>
+    <div class="item"><img src="images/photo6.jpg" alt="Caption 6" onerror="this.outerHTML='<div class=ph>Photo coming soon</div>'"><p>Caption 6</p></div>
+  </div>
+</div></div>
+
+<footer>&copy; 2026 Students Accounting Society, University of Zimbabwe</footer>
+
+<script>
+  // ===== EDIT HERE =====
+  // EVENTS: date as YYYY-MM-DD. (The home slider and gallery pictures are written directly in the HTML above, so "img" is not used for them.)
+  const events = [
+    { date: "2026-09-30", title: "Beyond the Ledger Show", info: "Host: Raymond Luphahla, guest: Panashe Pemhiwa", img: "images/event1.jpg" },
+    { date: "2026-08-20", title: "Past event title", info: "Replace with your event details", img: "images/event2.jpg" },
+    { date: "2026-07-15", title: "Past event title", info: "Replace with your event details", img: "images/event3.jpg" },
+    { date: "2026-11-15", title: "Next SAS event", info: "Add details here", img: "" }
+  ];
+  // NEWS: add one block per story. "img" is optional (leave "" for no picture). Newest shows first.
+  const news = [
+    { date: "2026-10-01", title: "Beyond the Ledger Show recap", text: "Write what took place at the event here: who spoke, what was discussed and how members responded.", img: "images/news1.jpg" },
+    { date: "2026-09-15", title: "Society announcement", text: "Write your news here.", img: "" }
+  ];
+  // ======================
+
+  // Stops the "#" links from jumping or changing the address on any device
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest('a[href="#"]') : null;
+    if (a) e.preventDefault();
+  });
+
+  function go(id, scrollTo) {
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
+    document.getElementById("menu").classList.remove("open");
+    scrollTo ? document.getElementById(scrollTo).scrollIntoView() : window.scrollTo(0, 0);
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  const past = events.filter(e => e.date < today).sort((a, b) => b.date.localeCompare(a.date));
+  const upcoming = events.filter(e => e.date >= today);
+
+  // Home slider (slides are written in the HTML above, auto-plays every 4 seconds)
+  const slides = document.querySelectorAll("#track .slide");
+  let cur = 0;
+  document.getElementById("dots").innerHTML = Array.prototype.map.call(slides, function (_, i) { return '<span onclick="show(' + i + ')"></span>'; }).join("");
+  function show(i) {
+    if (!slides.length) return;
+    cur = (i + slides.length) % slides.length;
+    document.getElementById("track").style.transform = `translateX(-${cur * 100}%)`;
+    document.querySelectorAll("#dots span").forEach((d, k) => d.classList.toggle("on", k === cur));
+  }
+  function slide(n) { show(cur + n); }
+  show(0);
+  setInterval(() => slide(1), 4000);
+
+  // News page (newest first)
+  document.getElementById("newslist").innerHTML = [...news].sort((a, b) => b.date.localeCompare(a.date)).map(n =>
+    `<article class="news">${n.img ? `<img src="${n.img}" alt="${n.title}">` : ""}<div><small>${n.date}</small><h3>${n.title}</h3><p>${n.text}</p></div></article>`).join("") || "<p>No news yet.</p>";
+
+  const list = (arr, cls) => arr.map(e => `<div class="event ${cls}"><strong>${e.title}</strong><br>${e.date}<br>${e.info}</div>`).join("") || "<p>None yet.</p>";
+  document.getElementById("upcoming").innerHTML = list(upcoming, "");
+  document.getElementById("past").innerHTML = list(past, "past");
+
+  // Calendar
+  let view = new Date(); view.setDate(1);
+  function draw() {
+    const y = view.getFullYear(), m = view.getMonth(), n = new Date(y, m + 1, 0).getDate();
+    document.getElementById("month").textContent = view.toLocaleString("en", { month: "long", year: "numeric" });
+    let html = "<tr>" + ["Su","Mo","Tu","We","Th","Fr","Sa"].map(d => `<th>${d}</th>`).join("") + "</tr><tr>";
+    for (let i = 0; i < new Date(y, m, 1).getDay(); i++) html += "<td></td>";
+    for (let d = 1; d <= n; d++) {
+      const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      const ev = events.find(e => e.date === iso);
+      html += `<td class="${ev ? "ev" : ""}" title="${ev ? ev.title : ""}">${d}</td>`;
+      if (new Date(y, m, d).getDay() === 6 && d < n) html += "</tr><tr>";
+    }
+    document.getElementById("cal").innerHTML = html + "</tr>";
+  }
+  function move(n) { view.setMonth(view.getMonth() + n); draw(); }
+  draw();
+</script>
+</body>
+</html>
+
+
